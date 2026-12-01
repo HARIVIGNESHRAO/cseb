@@ -94,7 +94,7 @@ export default function ExamCountdown() {
 
   if (examState.phase === 'loading' || examState.phase === 'done') {
     return (
-      <section className={styles.examCountdown} aria-live="polite">
+      <section className={`${styles.examCountdown} ${styles.quickDashboardLinks}`} aria-live="polite">
         <QuickDashboardLinks />
       </section>
     );

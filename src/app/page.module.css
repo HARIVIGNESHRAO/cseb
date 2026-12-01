@@ -2225,6 +2225,11 @@
   border-bottom: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
 }
 
+.quickDashboardLinks .examCountdownMeta {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+}
+
 .examCountdownLabel {
   color: color-mix(in srgb, var(--accent) 86%, white);
   font-weight: 700;
@@ -4254,13 +4259,17 @@
 }
 
 /* Photo and branding share one responsive hero panel. */
+.heroIdentity,
+.examCountdown.quickDashboardLinks {
+  width: 100%;
+  max-width: 1080px;
+}
+
 .heroIdentity {
   --hero-accent: var(--title-accent);
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: stretch;
-  width: 100%;
-  max-width: 1080px;
   margin: 8px auto 36px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--hero-accent) 22%, var(--border));
@@ -4327,9 +4336,13 @@
 }
 
 @media (max-width: 900px) {
+  .heroIdentity,
+  .examCountdown.quickDashboardLinks {
+    max-width: 580px;
+  }
+
   .heroIdentity {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 580px;
     border-radius: 22px;
     margin-bottom: 28px;
   }
