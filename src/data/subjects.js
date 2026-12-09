@@ -1117,6 +1117,51 @@ export const questionPaperSubjects1 = [
       ]
   }
     ]
+export const questionPaperSubjectsFourTwo = [
+  {
+    id: 'mid-question-papers-4-2',
+    code: 'MID QP',
+    name: 'Mid Question Papers',
+    desc: '',
+    category: 'question-paper',
+    color: '#06B6D4',
+    bg: 'rgba(6,182,212,0.15)',
+    icon: '📝',
+    locked: true,
+    units: [],
+  },
+  {
+    id: 'sem-question-papers-4-2',
+    code: 'SEM QP',
+    name: 'Semester Question Papers',
+    alert: {
+      title: 'Important Notice – Semester Question Papers',
+      message: 'Previous-year question papers are available for MS and SPPM. A previous-year question paper for Linux Programming is currently unavailable.',
+    },
+    desc: '',
+    category: 'question-paper',
+    color: '#F59E0B',
+    bg: 'rgba(245,158,11,0.15)',
+    icon: '📝',
+    units: [
+      {
+        id: 'ms-question-paper',
+        name: 'MS Previous Year Papers',
+        topic: 'Management Science',
+        pdfDir: 'ms',
+        pdfFile: 'q',
+      },
+      {
+        id: 'sppm-question-paper',
+        name: 'SPPM Previous Year Papers',
+        topic: 'Software Process and Project Management',
+        pdfDir: 'sppm',
+        pdfFile: 'q',
+      },
+    ],
+  },
+];
+
 export const allSubjects = [
   ...academicCalendarSubjects,
   ...academicCalendarSubjects1,
@@ -1135,5 +1180,6 @@ export const allSubjects = [
   ...subjectsFourTwo,
   ...questionPaperSubjects,
   ...record,
-    ...questionPaperSubjects1
+  ...questionPaperSubjects1,
+  ...questionPaperSubjectsFourTwo,
 ];

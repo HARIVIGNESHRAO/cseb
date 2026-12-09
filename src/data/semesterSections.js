@@ -7,6 +7,7 @@ import {
   syllabusSubjectsTwoOne,
   syllabusSubjectsTwoTwo,
   questionPaperSubjects,
+  questionPaperSubjectsFourTwo,
   subjects,
   subjectsTwoOne,
   subjectsTwoTwo,
@@ -129,6 +130,12 @@ const semesterFourTwoSections = [
     label: 'SUBJECTS',
 
     items: subjectsFourTwo,
+  },
+  {
+    id: 'papers',
+    label: 'QUESTION PAPERS',
+
+    items: questionPaperSubjectsFourTwo,
   },
 ];
 
