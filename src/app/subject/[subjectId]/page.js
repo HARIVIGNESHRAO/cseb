@@ -1,11 +1,10 @@
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
-import { allSubjects, isStudyProgressUnit, isVideoUnit, supportsStudyProgress } from '@/data/subjects';
+import { allSubjects, isVideoUnit } from '@/data/subjects';
 import PdfPrefetchLink from '@/components/PdfPrefetchLink';
 import PdfConnectionHints from '@/components/PdfConnectionHints';
 import DownloadAllButton from '@/components/DownloadAllButton';
-import { SubjectProgress, UnitStatus } from '@/components/UnitProgress';
 import SavePdfOffline from '@/components/SavePdfOffline';
 import { getAssetDownloadUrl, getUnitDownloadFileName, getUnitPdfUrl, withPdfAssetVersion } from '@/lib/pdfAssets';
 import styles from './subject.module.css';
@@ -24,7 +23,6 @@ export async function generateMetadata({ params }) {
 export default function SubjectPage({ params }) {
   const subject = allSubjects.find((s) => s.id === params.subjectId);
   if (!subject) notFound();
-  const showStudyProgress = supportsStudyProgress(subject.category);
   const isPdfSubject = subject.category !== 'theory';
   return (
     <main id="sidebar-main-content" className={styles.main}>
@@ -67,7 +65,6 @@ export default function SubjectPage({ params }) {
           <div className={styles.subjectIcon}>{subject.icon}</div>
         </div>
 
-        {showStudyProgress && <SubjectProgress subjectId={subject.id} color={subject.color} unitIds={subject.units.filter(isStudyProgressUnit).map((unit) => unit.id)} />}
 
         {/* Units Label */}
         <div className={styles.unitsLabel}>
@@ -107,7 +104,6 @@ export default function SubjectPage({ params }) {
             const pdfUrl = getUnitPdfUrl(subject, unit);
             const downloadUrl = getAssetDownloadUrl(withPdfAssetVersion(unit.downloadUrl ?? unit.openUrl ?? pdfUrl));
             const hasResources = Array.isArray(unit.resources) && unit.resources.length > 0;
-            const hasStudyStatus = showStudyProgress && isStudyProgressUnit(unit);
             const hasPdfActions = !isVideo && !isExternalLinks && !hasResources;
 
             return (
@@ -131,7 +127,7 @@ export default function SubjectPage({ params }) {
                     </div>
                   </PdfPrefetchLink>
 
-                  <div className={hasStudyStatus && hasPdfActions ? `${styles.unitActions} ${styles.pairedActions}` : styles.unitActions}>
+                  <div className={styles.unitActions}>
                     {isVideo ? (
                         // ===== VIDEO BUTTON =====
                         <PdfPrefetchLink href={unitHref} className={styles.viewButton}>
@@ -172,7 +168,6 @@ export default function SubjectPage({ params }) {
                           Download
                         </a>
                     )}
-                    {hasStudyStatus && <UnitStatus subjectId={subject.id} unitId={unit.id} unitName={unit.name} className={styles.studyStatus} />}
                     {hasPdfActions && (
                       <SavePdfOffline
                         url={withPdfAssetVersion(unit.openUrl ?? pdfUrl)}

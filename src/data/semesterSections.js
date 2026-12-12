@@ -110,7 +110,45 @@ const semesterFourOneSections = [
   },
 ];
 
-const semesterFourTwoSyllabus = [syllabusSubjects1[0]];
+const semesterFourTwoSyllabus = [
+  syllabusSubjects1[0],
+  {
+    id: 'mid-1-syllabus-4-2',
+    code: 'MID-1',
+    name: 'Mid-1 Syllabus',
+    category: 'syllabus',
+    color: '#4F8EF7',
+    bg: 'rgba(79,142,247,0.15)',
+    icon: '📄',
+    locked: true,
+    units: [],
+  },
+];
+
+const semesterFourTwoTimetables = [
+  {
+    id: 'mid-timetable-4-2',
+    code: 'MID',
+    name: 'Mid Timetable',
+    category: 'timetable',
+    color: '#F97316',
+    bg: 'rgba(249,115,22,0.15)',
+    icon: '📅',
+    locked: true,
+    units: [],
+  },
+  {
+    id: 'sem-timetable-4-2',
+    code: 'SEM',
+    name: 'Semester Timetable',
+    category: 'timetable',
+    color: '#F97316',
+    bg: 'rgba(249,115,22,0.15)',
+    icon: '📅',
+    locked: true,
+    units: [],
+  },
+];
 
 const semesterFourTwoSections = [
   {
@@ -124,6 +162,11 @@ const semesterFourTwoSections = [
     label: 'SYLLABUS',
 
     items: semesterFourTwoSyllabus,
+  },
+  {
+    id: 'timetable',
+    label: 'TIMETABLE',
+    items: semesterFourTwoTimetables,
   },
   {
     id: 'subjects',

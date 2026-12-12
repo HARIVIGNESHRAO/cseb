@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import StudyPlan from './StudyPlan';
 import { useEffect, useState } from 'react';
 import { semesterTabs, semesterSections } from '@/data/semesterSections';
 import styles from '@/app/page.module.css';
@@ -29,7 +30,7 @@ function getCardCount(subject) {
   return formatCount(units.length, mixedResources ? 'resource' : 'file');
 }
 
-export default function HomeSemesterTabs({ children }) {
+export default function HomeSemesterTabs({ children, studyPlanResources }) {
   const [activeSemester, setActiveSemester] = useState('4-1');
 
   useEffect(() => {
@@ -163,6 +164,8 @@ export default function HomeSemesterTabs({ children }) {
           <span className={styles.semesterSelectChevron} aria-hidden="true">⌄</span>
         </div>
       </div>
+
+      <StudyPlan key={activeSemester} semester={activeSemester} groups={studyPlanResources[activeSemester]} />
 
       {children}
 

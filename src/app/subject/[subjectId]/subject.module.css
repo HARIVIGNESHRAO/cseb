@@ -1074,9 +1074,7 @@
 /* File controls stay reachable when a row includes offline saving. */
 .unitActions { flex-wrap: wrap; }
 
-.studyStatus { margin-inline-end: 8px; }
-
-/* Mobile file actions share two equal columns when all four controls are present. */
+/* Mobile file actions share two equal columns. */
 @media (max-width: 767px) {
   .unitCard .unitActions {
     display: grid;
@@ -1092,22 +1090,6 @@
     width: 100%;
     max-width: none;
     min-width: 0;
-  }
-  .unitCard .pairedActions > div {
-    grid-column: auto;
-  }
-  .studyStatus {
-    margin-inline-end: 0;
-  }
-  .pairedActions .studyStatus > span,
-  .pairedActions .studyStatus select {
-    width: 100%;
-  }
-  .pairedActions .studyStatus select {
-    min-height: 48px;
-    padding-inline: 10px 40px;
-    border-radius: 10px;
-    font-size: 12px;
   }
   .unitCard .unitActions .viewButton,
   .unitCard .unitActions .downloadButton {

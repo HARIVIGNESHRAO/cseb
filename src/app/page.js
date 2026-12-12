@@ -10,6 +10,7 @@ import InterviewResources from '@/components/InterviewResources';
 import HomeFeedbackForm from '@/components/HomeFeedbackForm';
 import HomeSearch from '@/components/HomeSearch';
 import { getPdfCatalog } from '@/lib/pdfCatalog';
+import { getStudyPlanResources } from '@/lib/studyPlanResources';
 import RecentMaterials from '@/components/RecentMaterials';
 import HomeSemesterTabs from '@/components/HomeSemesterTabs';
 import Navbar from '@/components/Navbar';
@@ -108,7 +109,7 @@ export default function Home() {
         <HomeSearch pdfCatalog={getPdfCatalog()} />
       </div>
 
-      <HomeSemesterTabs>
+      <HomeSemesterTabs studyPlanResources={getStudyPlanResources()}>
         <RecentMaterials />
       </HomeSemesterTabs>
 

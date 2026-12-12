@@ -1,8 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
-import { allSubjects, isStudyProgressUnit, isVideoUnit, supportsStudyProgress } from '@/data/subjects';
-import { UnitStatus } from '@/components/UnitProgress';
+import { allSubjects, isVideoUnit } from '@/data/subjects';
 import PdfViewer from '@/components/PdfViewer';
 import SavePdfOffline from '@/components/SavePdfOffline';
 import PdfConnectionHints from '@/components/PdfConnectionHints';
@@ -26,7 +25,6 @@ export default function UnitPage({ params }) {
   if (!subject) notFound();
   const unit = subject.units.find((u) => u.id === params.unitId);
   if (!unit) notFound();
-  const showStudyProgress = supportsStudyProgress(subject.category);
   const isVideo = isVideoUnit(unit);
   const hasResources = Array.isArray(unit.resources) && unit.resources.length > 0;
   const pdfUrl = getUnitPdfUrl(subject, unit);
@@ -110,7 +108,6 @@ export default function UnitPage({ params }) {
             </div>
             <h1 className={styles.unitTitle}>{unit.topic}</h1>
             <p className={styles.unitTopics}>{unit.topics}</p>
-            {showStudyProgress && isStudyProgressUnit(unit) && <UnitStatus subjectId={subject.id} unitId={unit.id} unitName={unit.name} />}
           </div>
 
           {!hasResources && !isVideo ? (

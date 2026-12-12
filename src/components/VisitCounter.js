@@ -17,7 +17,6 @@ export default function VisitCounter() {
     let trackingUpdated = false;
     let receivedCount = false;
     let pending = 2;
-    const controller = new AbortController();
 
     try {
       const cached = localStorage.getItem(VISIT_COUNT_CACHE_KEY);
@@ -48,7 +47,6 @@ export default function VisitCounter() {
         const response = await fetch('/api/visits', {
           ...options,
           cache: 'no-store',
-          signal: controller.signal,
         });
         if (!response.ok) throw new Error('Unable to load visitor count.');
         const data = await response.json();
@@ -79,8 +77,8 @@ export default function VisitCounter() {
     void loadCount(true);
 
     return () => {
+      // Ignore late responses while letting any submitted visit finish.
       isMounted = false;
-      controller.abort();
     };
   }, []);
 
