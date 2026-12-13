@@ -11,6 +11,7 @@ import HomeFeedbackForm from '@/components/HomeFeedbackForm';
 import HomeSearch from '@/components/HomeSearch';
 import { getPdfCatalog } from '@/lib/pdfCatalog';
 import { getStudyPlanResources } from '@/lib/studyPlanResources';
+import { getSemesterUpdates } from '@/lib/semesterUpdates';
 import RecentMaterials from '@/components/RecentMaterials';
 import HomeSemesterTabs from '@/components/HomeSemesterTabs';
 import Navbar from '@/components/Navbar';
@@ -76,28 +77,30 @@ export default function Home() {
           </div>
           <div className={titleStyles.panel}>
             <span className={titleStyles.rule} aria-hidden="true" />
-            <h1 className={`${titleStyles.heading} ${titleStyles.defaultHeading}`} aria-label="DHURANDHAR">
-              <span className={titleStyles.word} aria-hidden="true">
-                {'DHURANDHAR'.split('').map((letter, index) => (
-                  <span className={titleStyles.letter} style={{ '--letter-index': index }} key={index}>
-                    {letter}
-                  </span>
-                ))}
-              </span>
-            </h1>
-            <h1 className={`${titleStyles.heading} ${titleStyles.blueHeading}`} aria-label="DHURANDHAR">
-              <span className={titleStyles.word} aria-hidden="true">
-                {'DHURANDHAR'.split('').map((letter, index) => (
-                  <span className={titleStyles.letter} style={{ '--letter-index': index }} key={index}>
-                    {letter === ' ' ? '\u00a0' : letter}
-                  </span>
-                ))}
-              </span>
-            </h1>
-            <h1 className={`${titleStyles.heading} ${titleStyles.rehmanHeading}`}>REHMAN DAKAIT</h1>
-            <h1 className={`${titleStyles.heading} ${titleStyles.sanyalHeading}`}>AJAY SANYAL</h1>
-            <h1 className={`${titleStyles.heading} ${titleStyles.iqbalHeading}`}>MAJOR IQBAL</h1>
-            <h1 className={`${titleStyles.heading} ${titleStyles.aslamHeading}`}>SP CHAUDHARY ASLAM</h1>
+            <div className={titleStyles.titleReveal}>
+              <h1 className={`${titleStyles.heading} ${titleStyles.defaultHeading}`} aria-label="DHURANDHAR">
+                <span className={titleStyles.word} aria-hidden="true">
+                  {'DHURANDHAR'.split('').map((letter, index) => (
+                    <span className={titleStyles.letter} key={index}>
+                      {letter}
+                    </span>
+                  ))}
+                </span>
+              </h1>
+              <h1 className={`${titleStyles.heading} ${titleStyles.blueHeading}`} aria-label="DHURANDHAR">
+                <span className={titleStyles.word} aria-hidden="true">
+                  {'DHURANDHAR'.split('').map((letter, index) => (
+                    <span className={titleStyles.letter} key={index}>
+                      {letter === ' ' ? '\u00a0' : letter}
+                    </span>
+                  ))}
+                </span>
+              </h1>
+              <h1 className={`${titleStyles.heading} ${titleStyles.rehmanHeading}`}>REHMAN DAKAIT</h1>
+              <h1 className={`${titleStyles.heading} ${titleStyles.sanyalHeading}`}>AJAY SANYAL</h1>
+              <h1 className={`${titleStyles.heading} ${titleStyles.iqbalHeading}`}>MAJOR IQBAL</h1>
+              <h1 className={`${titleStyles.heading} ${titleStyles.aslamHeading}`}>SP CHAUDHARY ASLAM</h1>
+            </div>
             <span className={titleStyles.rule} aria-hidden="true" />
           </div>
         </div>
@@ -109,8 +112,8 @@ export default function Home() {
         <HomeSearch pdfCatalog={getPdfCatalog()} />
       </div>
 
-      <HomeSemesterTabs studyPlanResources={getStudyPlanResources()}>
-        <RecentMaterials />
+      <HomeSemesterTabs studyPlanResources={getStudyPlanResources()} semesterUpdates={getSemesterUpdates()}>
+        <RecentMaterials collapsible />
       </HomeSemesterTabs>
 
       <InterviewResources />

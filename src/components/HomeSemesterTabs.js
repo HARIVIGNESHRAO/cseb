@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import StudyPlan from './StudyPlan';
+import SemesterUpdates from './SemesterUpdates';
 import { useEffect, useState } from 'react';
 import { semesterTabs, semesterSections } from '@/data/semesterSections';
 import styles from '@/app/page.module.css';
@@ -30,7 +31,7 @@ function getCardCount(subject) {
   return formatCount(units.length, mixedResources ? 'resource' : 'file');
 }
 
-export default function HomeSemesterTabs({ children, studyPlanResources }) {
+export default function HomeSemesterTabs({ children, studyPlanResources, semesterUpdates }) {
   const [activeSemester, setActiveSemester] = useState('4-1');
 
   useEffect(() => {
@@ -104,7 +105,7 @@ export default function HomeSemesterTabs({ children, studyPlanResources }) {
             style={{
               '--card-color': subject.color,
               '--card-bg': subject.bg,
-              animationDelay: `${i * 80}ms`,
+              '--card-delay': `${Math.min(i, 5) * 32}ms`,
             }}
           >
             <div className={styles.cardTop}>
@@ -165,6 +166,7 @@ export default function HomeSemesterTabs({ children, studyPlanResources }) {
         </div>
       </div>
 
+      <SemesterUpdates semester={activeSemester} updates={semesterUpdates[activeSemester]} />
       <StudyPlan key={activeSemester} semester={activeSemester} groups={studyPlanResources[activeSemester]} />
 
       {children}
@@ -176,7 +178,7 @@ export default function HomeSemesterTabs({ children, studyPlanResources }) {
           </div>
         ) : semesterSections[activeSemester].map(
           (section) => (
-            <section className={styles.resourceGroup} id={section.id} key={section.id}>
+            <section className={styles.resourceGroup} id={section.id} key={`${activeSemester}-${section.id}`}>
               <div className={styles.sectionHeader}>
                 <span className={styles.sectionLabel}>{section.label}</span>
                 <span className={styles.sectionCount}>{getSectionCount(section)}</span>

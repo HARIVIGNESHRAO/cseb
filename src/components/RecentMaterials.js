@@ -6,9 +6,10 @@ import { PDF_CACHE, savedPdfPath } from '@/lib/offlinePdfs';
 import { RECENT_MATERIALS_KEY, RECENT_MATERIALS_EVENT, readRecentMaterials, recentPageUrl, saveRecentPage } from '@/lib/recentMaterials';
 import { PDF_BOOKMARKS_EVENT, readPdfBookmarks, removePdfBookmark, savePdfBookmark } from '@/lib/pdfBookmarks';
 import { getPdfPageCount } from '@/lib/pdfPageCount';
+import ResourceDisclosure from './ResourceDisclosure';
 import styles from './RecentMaterials.module.css';
 
-export default function RecentMaterials({ onlySaved = false }) {
+export default function RecentMaterials({ onlySaved = false, collapsible = false }) {
   const [{ entries, bookmarks }, setMaterials] = useState({ entries: [], bookmarks: [] });
   const [bookmarking, setBookmarking] = useState(null);
   const [status, setStatus] = useState('');
@@ -145,7 +146,7 @@ export default function RecentMaterials({ onlySaved = false }) {
     }
   }
 
-  return <>
+  const content = <>
     {readingPositions.length > 0 && <section className={styles.section} aria-label="Continue reading">
       <div className={styles.heading}><h2><BookOpen size={17} aria-hidden="true" /> Continue reading</h2></div>
       <div className={styles.grid}>{readingPositions.map((entry) => (
@@ -168,7 +169,7 @@ export default function RecentMaterials({ onlySaved = false }) {
       ))}</div>
     </section>}
     {entries.length > 0 && <section className={styles.section} aria-label="Recently opened materials">
-      <div className={styles.heading}><h2><Clock3 size={17} aria-hidden="true" /> Recently opened</h2><button type="button" onClick={() => {
+      <div className={styles.heading}>{!collapsible && <h2><Clock3 size={17} aria-hidden="true" /> Recently opened</h2>}<button type="button" onClick={() => {
         try {
           localStorage.removeItem(RECENT_MATERIALS_KEY);
           setEditing(null);
@@ -221,4 +222,13 @@ export default function RecentMaterials({ onlySaved = false }) {
     </section>}
     {status && <p className={styles.status} role="status">{status}</p>}
   </>;
+  if (!collapsible || !entries.length) return content;
+
+  return (
+    <ResourceDisclosure id="recently-opened" title="Recently Opened" icon={Clock3}>
+      <div className={styles.disclosureContent}>
+        {content}
+      </div>
+    </ResourceDisclosure>
+  );
 }

@@ -1150,6 +1150,7 @@ export const questionPaperSubjectsFourTwo = [
         topic: 'Management Science',
         pdfDir: 'ms',
         pdfFile: 'q',
+        addedAt: '2026-12-09',
       },
       {
         id: 'sppm-question-paper',
@@ -1157,6 +1158,7 @@ export const questionPaperSubjectsFourTwo = [
         topic: 'Software Process and Project Management',
         pdfDir: 'sppm',
         pdfFile: 'q',
+        addedAt: '2026-12-09',
       },
     ],
   },

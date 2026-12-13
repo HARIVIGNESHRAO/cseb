@@ -87,25 +87,16 @@
   --gold-atmosphere: rgb(116 80 27 / 5%);
 }
 
-@keyframes letterEntrance {
-  from { opacity: 0; transform: translateY(0.35em); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes ruleEntrance {
-  from { opacity: 0; transform: scaleX(0); }
-  to { opacity: 1; transform: scaleX(1); }
-}
-@keyframes metallicSweep {
-  0% { background-position: 100% 0; }
-  18%, 100% { background-position: 0% 0; }
-}
+/* Reveal the title once even when the selected theme changes. */
+.titleReveal { width: 100%; min-width: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .letter {
-    animation: letterEntrance 600ms cubic-bezier(.22, 1, .36, 1) calc(var(--letter-index) * 40ms) both,
-      metallicSweep 8s ease-in-out 650ms infinite;
+  .titleReveal { animation: revealTitle 540ms cubic-bezier(.22, 1, .36, 1) both; }
+
+  @keyframes revealTitle {
+    from { clip-path: inset(-20px 100% -20px -20px); opacity: .5; }
+    to { clip-path: inset(-20px); opacity: 1; }
   }
-  .rule { animation: ruleEntrance 900ms cubic-bezier(.22, 1, .36, 1) 120ms both; }
 }
 @media (hover: hover) {
   .card:hover .heading {
@@ -119,7 +110,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .heading { transition: none; }
-  .letter, .rule { animation: none; }
 }
 
 :global(html[data-theme='revenge']) .panel {
@@ -141,11 +131,6 @@
   background: none;
   animation: none;
 }
-@media (prefers-reduced-motion: no-preference) {
-  :global(html[data-theme='revenge']) .heading { animation: revengeTitle 350ms ease-out both; }
-  @keyframes revengeTitle { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-}
-
 :global(html[data-theme='rehman']) .panel {
   --gold-light: #e2ccb0;
   --gold-mid: #d1b28b;

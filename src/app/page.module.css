@@ -4643,3 +4643,16 @@
     height: 34px;
   }
 }
+
+@keyframes semesterCardEnter {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.resourceGroup .card {
+  animation: semesterCardEnter 220ms cubic-bezier(.22, 1, .36, 1) var(--card-delay, 0ms) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resourceGroup .card { animation: none; }
+}

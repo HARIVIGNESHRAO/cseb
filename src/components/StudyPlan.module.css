@@ -1,71 +1,29 @@
-.panel {
-  --plan-tint: color-mix(in srgb, var(--accent) 18%, var(--elevated-strong));
-  margin-bottom: 24px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: var(--card);
-  color: var(--text);
-  scroll-margin-top: 110px;
-  box-shadow: 0 10px 28px var(--shadow);
-}
-
-.heading {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) minmax(130px, 24%) auto;
-  align-items: center;
-  gap: clamp(10px, 2vw, 20px);
-  padding: clamp(14px, 3vw, 24px);
-  border-radius: 19px;
-  background: radial-gradient(ellipse at 0 0, var(--plan-tint), transparent 75%), var(--elevated-strong);
-  color: var(--text);
-  cursor: pointer;
-  list-style: none;
-}
-
-.heading::-webkit-details-marker { display: none; }
-.panel[open] .heading { border-radius: 19px 19px 0 0; }
-
-.planIcon,
-.disclosure {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
-  border-radius: 12px;
-  background: var(--plan-tint);
-  color: var(--accent);
-}
-
-.planIcon { width: 50px; height: 50px; }
-.disclosure { transition: background-color 150ms ease; }
-.heading:hover .disclosure { background: color-mix(in srgb, var(--accent) 28%, var(--elevated-strong)); }
-.panel[open] .disclosure svg { transform: rotate(180deg); }
-
-.identity,
 .progress { display: grid; gap: 5px; }
-.identity strong { font-size: clamp(20px, 3.4vw, 28px); line-height: 1.1; }
-.identity small,
 .count { color: var(--text-muted); font-size: 13px; }
 
-.progress progress {
-  width: 100%;
+.progressTrack {
   height: 7px;
-  appearance: none;
   overflow: hidden;
-  border: 0;
   border-radius: 99px;
   background: color-mix(in srgb, var(--accent) 18%, var(--surface));
 }
 
-.progress progress::-webkit-progress-bar { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
-.progress progress::-webkit-progress-value { background: var(--accent); border-radius: 99px; }
-.progress progress::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
+.progressFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: left;
+}
 
-.content {
-  display: grid;
-  gap: 16px;
-  padding: clamp(14px, 3vw, 24px);
+@media (prefers-reduced-motion: no-preference) {
+  .progressFill { transition: transform 250ms cubic-bezier(.22, 1, .36, 1); }
+  .row[data-highlight='true'] { animation: completionHighlight 440ms ease-out; }
+
+  @keyframes completionHighlight {
+    from { box-shadow: inset 0 0 0 2px var(--accent); }
+    to { box-shadow: inset 0 0 0 2px transparent; }
+  }
 }
 
 .add {
@@ -136,7 +94,7 @@
 
 .resource a:hover { text-decoration: underline; }
 .resource a svg { display: inline-block; margin-inline-start: 4px; vertical-align: middle; }
-.subjectHeading small, .content p { color: var(--text-muted); font-size: 13px; }
+.subjectHeading small, .empty p { color: var(--text-muted); font-size: 13px; }
 
 .remove { width: 44px; border-color: transparent; background: transparent; color: var(--text-muted); }
 .remove:hover { border-color: var(--border); color: var(--text); }
@@ -163,9 +121,7 @@
 }
 
 @media (max-width: 520px) {
-  .heading { grid-template-columns: auto minmax(0, 1fr) auto; }
   .progress { grid-column: 1 / -1; grid-row: 2; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
-  .disclosure { grid-column: 3; grid-row: 1; }
 }
 
 .subjectGroup { display: grid; gap: 8px; }
@@ -202,3 +158,27 @@
   .statusSelect { grid-column: 2; grid-row: 2; justify-self: start; max-width: 100%; }
   .remove { grid-column: 3; grid-row: 1; }
 }
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 8px;
+}
+
+.shortcut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  border-radius: 12px;
+  background: var(--plan-tint);
+  color: var(--text);
+}
+
+.shortcut:hover { border-color: var(--accent); }
+.shortcut > span { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.shortcut svg { color: var(--accent); flex-shrink: 0; }
+.shortcutLabel { font-weight: 700; font-size: 13px; }
+.shortcut small { color: var(--text-muted); font-size: 12px; }

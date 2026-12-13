@@ -200,3 +200,23 @@
   font-size: 12px;
   line-height: 1.4;
 }
+
+.disclosureContent {
+  display: grid;
+  gap: 16px;
+}
+
+.disclosureContent .section {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.disclosureContent .heading button { margin-inline-start: auto; }
+
+.item > .openIcon {
+  margin-inline-start: auto;
+  padding: 0;
+  background: transparent;
+}
