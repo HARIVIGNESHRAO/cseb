@@ -106,7 +106,7 @@ export default function UnitPage({ params }) {
               <span className={styles.subjectBadge}>{subject.code}</span>
               <span className={styles.unitBadge}>{unit.name}</span>
             </div>
-            <h1 className={styles.unitTitle}>{unit.topic}</h1>
+            <h1 className={styles.unitTitle}>{unit.topic || unit.name}</h1>
             <p className={styles.unitTopics}>{unit.topics}</p>
           </div>
 

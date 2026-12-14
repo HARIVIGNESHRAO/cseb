@@ -1,0 +1,104 @@
+.section {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.semesterAnchor { display: block; height: 0; }
+.semesterAnchor, .semesterPicker, .resourceGroup { scroll-margin-top: 120px; }
+
+.semesterPicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-block: 14px;
+  border-block: 1px solid var(--border);
+}
+
+.semesterPicker h2 {
+  font: 400 clamp(26px, 4vw, 40px)/1.1 var(--portal-display);
+  letter-spacing: -.055em;
+}
+
+.semesterOptions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+
+.semesterOptions button {
+  min-width: 46px;
+  min-height: 44px;
+  padding-inline: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dim);
+  font: 500 13px var(--font-mono);
+  cursor: pointer;
+}
+
+.semesterOptions button:hover { border-color: var(--accent); }
+.semesterOptions button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.semesterResources { display: grid; gap: 24px; margin-top: 26px; }
+.sectionHeader { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.sectionLabel { font: 400 clamp(22px, 3.4vw, 30px)/1.1 var(--portal-display); text-transform: capitalize; letter-spacing: -.04em; }
+.sectionCount, .cardUnits, .cardLockStatus { color: var(--text-muted); font: 400 12px/1.3 var(--font-mono); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 125px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--card);
+}
+
+.cardTop, .cardFooter { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cardTop { flex-direction: row-reverse; }
+.cardFooter { margin-top: auto; }
+.cardBadge { color: var(--text-muted); font: 500 11px var(--font-mono); }
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--card-color) 14%, var(--surface));
+  color: var(--text-dim);
+}
+
+.cardTitle { color: var(--text); font-size: 16px; font-weight: 700; line-height: 1.3; }
+.cardDesc { color: var(--text-muted); font-size: 13px; }
+.cardArrow { color: var(--accent); }
+a.card:hover { border-color: var(--accent); background: var(--card-hover); }
+.cardLocked { background: transparent; border-style: dashed; }
+.cardLocked .cardIcon { background: var(--soft-bg); }
+.emptySemester { padding: 20px 0; color: var(--text-muted); }
+
+:where(.card, .semesterOptions button):focus-visible { outline: 2px solid var(--title-accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card { animation: enter 220ms ease-out var(--card-delay) backwards; }
+  @keyframes enter {
+    from { opacity: 0; translate: 0 8px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+@media (max-width: 650px) {
+  .section { width: calc(100% - 28px); }
+  .semesterOptions { width: 100%; }
+  .semesterOptions button { min-width: 0; }
+}
+
+@media (min-width: 390px) and (max-width: 650px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

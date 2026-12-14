@@ -83,12 +83,12 @@ const semesterFourOneSections = [
 
     items: syllabusSubjects1,
   },
-  {
-    id: 'timetable',
-    label: 'TIMETABLE',
-    count: `${timetableSubjects1.length} files`,
-    items: timetableSubjects1,
-  },
+  // {
+  //   id: 'timetable',
+  //   label: 'TIMETABLE',
+  //   count: `${timetableSubjects1.length} files`,
+  //   items: timetableSubjects1,
+  // },
   {
     id: 'subjects',
     label: 'SUBJECTS',
@@ -137,17 +137,17 @@ const semesterFourTwoTimetables = [
     locked: true,
     units: [],
   },
-  {
-    id: 'sem-timetable-4-2',
-    code: 'SEM',
-    name: 'Semester Timetable',
-    category: 'timetable',
-    color: '#F97316',
-    bg: 'rgba(249,115,22,0.15)',
-    icon: '📅',
-    locked: true,
-    units: [],
-  },
+  // {
+  //   id: 'sem-timetable-4-2',
+  //   code: 'SEM',
+  //   name: 'Semester Timetable',
+  //   category: 'timetable',
+  //   color: '#F97316',
+  //   bg: 'rgba(249,115,22,0.15)',
+  //   icon: '📅',
+  //   locked: true,
+  //   units: [],
+  // },
 ];
 
 const semesterFourTwoSections = [
