@@ -15,6 +15,8 @@ import {
   subjectsThreeOne,
   subjects1,
   subjectsFourTwo,
+  semesterFourTwoTimetables,
+  midSyllabusFourTwo,
    timetableSubjects1, record, questionPaperSubjects1
 } from '@/data/subjects';
 
@@ -110,46 +112,6 @@ const semesterFourOneSections = [
   },
 ];
 
-const semesterFourTwoSyllabus = [
-  syllabusSubjects1[0],
-  {
-    id: 'mid-1-syllabus-4-2',
-    code: 'MID-1',
-    name: 'Mid-1 Syllabus',
-    category: 'syllabus',
-    color: '#4F8EF7',
-    bg: 'rgba(79,142,247,0.15)',
-    icon: '📄',
-    locked: true,
-    units: [],
-  },
-];
-
-const semesterFourTwoTimetables = [
-  {
-    id: 'mid-timetable-4-2',
-    code: 'MID',
-    name: 'Mid Timetable',
-    category: 'timetable',
-    color: '#F97316',
-    bg: 'rgba(249,115,22,0.15)',
-    icon: '📅',
-    locked: true,
-    units: [],
-  },
-  // {
-  //   id: 'sem-timetable-4-2',
-  //   code: 'SEM',
-  //   name: 'Semester Timetable',
-  //   category: 'timetable',
-  //   color: '#F97316',
-  //   bg: 'rgba(249,115,22,0.15)',
-  //   icon: '📅',
-  //   locked: true,
-  //   units: [],
-  // },
-];
-
 const semesterFourTwoSections = [
   {
     id: 'academic-calendar',
@@ -161,7 +123,7 @@ const semesterFourTwoSections = [
     id: 'syllabus',
     label: 'SYLLABUS',
 
-    items: semesterFourTwoSyllabus,
+    items: [syllabusSubjects1[0], midSyllabusFourTwo],
   },
   {
     id: 'timetable',

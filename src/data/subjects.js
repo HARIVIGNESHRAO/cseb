@@ -1148,11 +1148,15 @@ export const questionPaperSubjectsFourTwo = [
     name: 'Mid Question Papers',
     desc: '',
     category: 'question-paper',
+    pdfDir: 'mid',
     color: '#06B6D4',
     bg: 'rgba(6,182,212,0.15)',
     icon: '📝',
-    locked: true,
-    units: [],
+    locked:true,
+    units: [
+      { id: 'mid-1', name: 'Mid-1', topic: 'Mid-1 Question Papers', pdfFile: '1' },
+      // { id: 'mid-2', name: 'Mid-2', topic: 'Mid-2 Question Papers', pdfFile: '2' },
+    ],
   },
   {
     id: 'sem-question-papers-4-2',
@@ -1188,6 +1192,79 @@ export const questionPaperSubjectsFourTwo = [
   },
 ];
 
+export const midSyllabusFourTwo = {
+  id: 'mid-1-syllabus-4-2',
+  code: 'MID',
+  name: 'Mid Syllabus',
+  category: 'syllabus',
+  color: '#4F8EF7',
+  bg: 'rgba(79,142,247,0.15)',
+  icon: '📄',
+  locked:true,
+  units: [
+    {
+      id: 'mid-1-syllabus-4-2',
+      name: 'MID-1 Syllabus',
+      topic: 'Syllabus',
+      topics: '',
+      pdfFile: '',
+    },
+    //     {
+    //   id: 'mid-2-syllabus-4-2',
+    //   name: 'MID-2 Syllabus',
+    //   topic: 'Syllabus',
+    //   topics: '',
+    //   pdfFile: '',
+    // },
+  ],
+};
+
+export const semesterFourTwoTimetables = [
+  {
+    id: 'mid-timetable-4-2',
+    code: 'MID',
+    name: 'Mid Timetable',
+    category: 'timetable',
+    color: '#F97316',
+    bg: 'rgba(249,115,22,0.15)',
+    icon: '📅',
+    locked:true,
+    units: [
+      {
+        id: 'theory42',
+        name: 'Mid-1',
+        topic: 'Mid-1 Timetable',
+        topics: '',
+        pdfFile: '',
+      },
+      // {
+      //   id: 'mid-2',
+      //   name: 'Mid-2',
+      //   topic: 'Mid-2 Timetable',
+      //   topics: '',
+      //   pdfFile: '',
+      // },
+    ],
+  },
+  // {
+  //   id: 'sem-timetable-4-2',
+  //   code: 'SEM',
+  //   name: 'Semester Timetable',
+  //   category: 'timetable',
+  //   color: '#F97316',
+  //   bg: 'rgba(249,115,22,0.15)',
+  //   icon: '📅',
+  //   units: [
+  //     {
+  //       id: 'theory',
+  //       name: 'Theory',
+  //       topic: 'Semester Timetable',
+  //       pdfFile: '',
+  //     },
+  //   ],
+  // },
+];
+
 export const allSubjects = [
   ...academicCalendarSubjects,
   ...academicCalendarSubjects1,
@@ -1197,7 +1274,9 @@ export const allSubjects = [
   ...syllabusSubjectsTwoTwo,
   ...syllabusSubjects,
   ...syllabusSubjects1,
+  midSyllabusFourTwo,
   ...timetableSubjects1,
+  ...semesterFourTwoTimetables,
   ...subjects,
   ...subjectsTwoOne,
   ...subjectsTwoTwo,
