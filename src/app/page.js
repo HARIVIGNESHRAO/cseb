@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import heroPhoto from '../../public/image.png';
 import revengePhoto from '../../public/image-1.jpg';
 import lightPhoto from '../../public/image-3.png';
@@ -7,6 +8,7 @@ import iqbalPhoto from '../../public/iqbal.png';
 import aslamPhoto from '../../public/sanjay.png';
 import ExamCountdown from '@/components/ExamCountdown';
 import InterviewResources from '@/components/InterviewResources';
+import { gatePyqs } from '@/data/subjects';
 import HomeFeedbackForm from '@/components/HomeFeedbackForm';
 import HomeSearch from '@/components/HomeSearch';
 import { getPdfCatalog } from '@/lib/pdfCatalog';
@@ -20,6 +22,7 @@ import ScrollProgress from '@/components/ScrollProgress';
 import BackToTop from '@/components/BackToTop';
 import styles from './page.module.css';
 import titleStyles from './heroTitle.module.css';
+import resourceLayout from '@/components/InterviewResources.module.css';
 
 export default function Home() {
   return (
@@ -117,6 +120,25 @@ export default function Home() {
       </HomeSemesterTabs>
 
       <InterviewResources />
+
+      <section id={gatePyqs.id} className={`${styles.section} ${resourceLayout.section}`} aria-labelledby="gate-pyqs-title">
+        <div className={styles.sectionHeader}>
+          <h2 id="gate-pyqs-title" className={styles.sectionLabel}>GATE PYQs</h2>
+        </div>
+        <div className={styles.grid}>
+          <Link href={`/subject/${gatePyqs.id}`} className={styles.card} style={{ '--card-color': gatePyqs.color, '--card-bg': gatePyqs.bg }}>
+            <div className={styles.cardTop}>
+              <span className={styles.cardBadge}>{gatePyqs.code}</span>
+              <span className={styles.cardIcon} aria-hidden="true">{gatePyqs.icon}</span>
+            </div>
+            <h3 className={styles.cardTitle}>GfG PYQ Book &amp; GATE Workbench</h3>
+            <div className={styles.cardFooter}>
+              <span className={styles.cardUnits}>PDF and practice website</span>
+              <span className={styles.cardArrow} aria-hidden="true">→</span>
+            </div>
+          </Link>
+        </div>
+      </section>
 
       <HomeFeedbackForm />
 

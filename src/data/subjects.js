@@ -1265,6 +1265,31 @@ export const semesterFourTwoTimetables = [
   // },
 ];
 
+export const gatePyqs = {
+  id: 'gate-pyqs',
+  code: 'GATE',
+  name: 'GATE PYQs',
+  category: 'question-paper',
+  color: '#2563EB',
+  bg: 'rgba(37,99,235,0.15)',
+  icon: '📚',
+  units: [
+    {
+      id: 'gfg-pyq-book',
+      name: 'GfG PYQ Book',
+      topic: 'GATE Previous Year Questions',
+      pdfFile: 'https://ik.imagekit.io/0hytmpcavl/GATE/GfG%20PYQ%20Book_compressed.pdf',
+    },
+    {
+      id: 'gate-workbench',
+      name: 'GATE Workbench',
+      topic: 'GATE CSE Preparation',
+      type: 'external-links',
+      openUrl: 'https://gate-36d.pages.dev/',
+    },
+  ],
+};
+
 export const allSubjects = [
   ...academicCalendarSubjects,
   ...academicCalendarSubjects1,
@@ -1287,4 +1312,5 @@ export const allSubjects = [
   ...record,
   ...questionPaperSubjects1,
   ...questionPaperSubjectsFourTwo,
+  gatePyqs,
 ];

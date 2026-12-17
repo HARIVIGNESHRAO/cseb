@@ -15,6 +15,7 @@ function getActiveHref() {
     { element: document.getElementById('lab-manuals'), href: '#lab-manuals' },
     { element: document.getElementById('papers'), href: '#papers' },
     { element: document.getElementById('interview-questions'), href: '#interview-questions' },
+    { element: document.getElementById('gate-pyqs'), href: '#gate-pyqs' },
     { element: document.getElementById('feedback'), href: '#feedback' },
   ].filter(({ element }) => element && element.getClientRects().length > 0)
     .map(({ element, href }) => ({ href, top: element.getBoundingClientRect().top }))
