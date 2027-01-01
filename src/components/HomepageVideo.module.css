@@ -102,22 +102,6 @@
   .play:hover, .play:active { transform: none; }
 }
 
-.effectsBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 3px; }
-.reactions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.reactionButton {
-  display: inline-flex; align-items: center; gap: 7px;
-  min-height: 44px; padding: 8px 12px;
-  border: 1px solid var(--border); border-radius: 999px;
-  color: var(--text-dim); background: var(--surface);
-  cursor: pointer; font-size: 12px;
-}
-.reactionButton[aria-pressed='true'], .reactionButton:hover:not(:disabled) {
-  color: var(--accent); border-color: var(--accent); background: var(--soft-bg-strong);
-}
-.reactionButton:disabled { cursor: default; opacity: .65; }
-.reactionButton:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.reactionCount { padding-left: 7px; border-left: 1px solid var(--border); font-variant-numeric: tabular-nums; }
-.reactionError { flex-basis: 100%; color: var(--text-muted); font-size: 11px; }
 :global(html[data-theme='rehman']) .preview { background-image: url('/akshay.webp'); }
 :global(html[data-theme='iqbal']) .preview { background-image: url('/iqbal.png'); }
 :global(html[data-theme='aslam']) .preview { background-image: url('/sanjay.png'); }
