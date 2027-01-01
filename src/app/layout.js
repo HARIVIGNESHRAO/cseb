@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
         {process.env.NODE_ENV === 'development' && (
           <script dangerouslySetInnerHTML={{ __html: developmentOfflineReset }} />
