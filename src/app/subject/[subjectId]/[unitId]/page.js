@@ -13,14 +13,16 @@ export async function generateStaticParams() {
   );
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params: routeParams }) {
+  const params = await routeParams;
   const subject = allSubjects.find((s) => s.id === params.subjectId);
   const unit = subject?.units.find((u) => u.id === params.unitId);
   if (!subject || !unit) return {};
   return { title: `${unit.name} — ${subject.name} — DHURANDHAR` };
 }
 
-export default function UnitPage({ params }) {
+export default async function UnitPage({ params: routeParams }) {
+  const params = await routeParams;
   const subject = allSubjects.find((s) => s.id === params.subjectId);
   if (!subject) notFound();
   const unit = subject.units.find((u) => u.id === params.unitId);

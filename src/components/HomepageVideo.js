@@ -3,7 +3,6 @@
 import { useRef, useState } from 'react';
 import { Play } from 'lucide-react';
 import styles from './HomepageVideo.module.css';
-import VideoReactions from './VideoReactions';
 
 export default function HomepageVideo() {
   const videoRef = useRef(null);
@@ -46,9 +45,6 @@ export default function HomepageVideo() {
           </div>
         )}
         {error && <p className={styles.error} role="status">{error}</p>}
-      </div>
-      <div className={styles.effectsBar}>
-        <VideoReactions />
       </div>
     </div>
   );

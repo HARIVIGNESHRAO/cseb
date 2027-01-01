@@ -14,13 +14,15 @@ export async function generateStaticParams() {
   return allSubjects.map((s) => ({ subjectId: s.id }));
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params: routeParams }) {
+  const params = await routeParams;
   const subject = allSubjects.find((s) => s.id === params.subjectId);
   if (!subject) return {};
   return { title: `${subject.name} — DHURANDHAR` };
 }
 
-export default function SubjectPage({ params }) {
+export default async function SubjectPage({ params: routeParams }) {
+  const params = await routeParams;
   const subject = allSubjects.find((s) => s.id === params.subjectId);
   if (!subject) notFound();
   const isPdfSubject = subject.category !== 'theory';
