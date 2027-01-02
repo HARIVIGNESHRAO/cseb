@@ -32,6 +32,10 @@ export default async function UnitPage({ params: routeParams }) {
   const pdfUrl = getUnitPdfUrl(subject, unit);
   const openUrl = withPdfAssetVersion(unit.openUrl ?? pdfUrl);
   const downloadUrl = getAssetDownloadUrl(withPdfAssetVersion(unit.downloadUrl ?? openUrl));
+  if (!isVideo && !hasResources && unit.type !== 'external-links' && openUrl) {
+    return <PdfViewer key={openUrl} pdfUrl={pdfUrl} downloadUrl={downloadUrl}
+      downloadFileName={getUnitDownloadFileName(subject, unit)} subject={subject} unit={{ ...unit, openUrl }} />;
+  }
   const unitIndex = subject.units.findIndex((u) => u.id === unit.id);
   const prevUnit =
     unit.id === 'codes'
@@ -160,6 +164,8 @@ export default async function UnitPage({ params: routeParams }) {
                       {resource.canPreview ? (
                         <a
                           href={resourceUrl}
+                          data-pdf-id={subject.id + "/" + unit.id + "/" + resource.id}
+                          data-download={resourceDownloadUrl}
                           data-recent-title={`${subject.code} · ${resource.name}`}
                           target="_blank"
                           rel="noopener noreferrer"

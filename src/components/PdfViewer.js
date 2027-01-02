@@ -1,74 +1,69 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, Download, Sparkles } from 'lucide-react';
+import { PdfChat } from '@/study/StudyLauncher';
 import styles from './PdfViewer.module.css';
 import SavePdfOffline from './SavePdfOffline';
 
-const AI_TOOLS = [
-  {
-    name: 'NotebookLM',
-    href: 'https://notebooklm.google/',
-    desc: 'Study guides, summaries, questions',
-  },
-  {
-    name: 'ChatGPT',
-    href: 'https://chatgpt.com/',
-    promptParam: 'q',
-    desc: 'Explain, quiz, simplify topics',
-  },
-  {
-    name: 'Claude',
-    href: 'https://claude.ai/new',
-    promptParam: 'q',
-    desc: 'Long PDF reading and notes',
-  },
-  {
-    name: 'Gemini',
-    href: 'https://gemini.google.com/app',
-    desc: 'Paste the copied PDF message to ask questions',
-  },
-  {
-    name: 'Grok',
-    href: 'https://grok.com/',
-    desc: 'Paste the copied PDF message to ask questions',
-  },
-  {
-    name: 'Adobe Acrobat AI',
-    href: 'https://www.adobe.com/acrobat/generative-ai-pdf.html',
-    desc: 'PDF summaries and answers',
-  },
-  {
-    name: 'ChatPDF',
-    href: 'https://www.chatpdf.com/',
-    desc: 'Fast chat with uploaded PDFs',
-  },
-];
-
-export default function PdfViewer({ pdfUrl, downloadUrl, downloadFileName, subject, unit }) {
+export default function PdfViewer({ pdfUrl, downloadUrl, downloadFileName, subject, unit, overlay, onBack }) {
   const [aiOpen, setAiOpen] = useState(false);
   const openUrl = unit.openUrl ?? pdfUrl;
-  const [siteOrigin, setSiteOrigin] = useState('https://csesalaar.vercel.app');
-  const [copyStatus, setCopyStatus] = useState('');
-  const [linkStatus, setLinkStatus] = useState('');
-  const absolutePdfUrl = new URL(pdfUrl, siteOrigin).href;
-  const aiPrompt = `Help me study this PDF for ${subject.name}: ${unit.name}${unit.topic ? ` — ${unit.topic}` : ''}.
-PDF: ${absolutePdfUrl}
-Please read it so I can ask questions about it. If you cannot access the PDF link, ask me to upload the file instead of guessing its contents.`;
-
-  const copyPrompt = async () => {
+  const [started, setStarted] = useState(false);
+  const [resolved, setResolved] = useState(null);
+  const wrapper = useRef(null);
+  const source = overlay?.source || openUrl;
+  const id = overlay ? overlay.id || resolved : subject.id + '/' + unit.id;
+  useEffect(() => {
+    if (!overlay || overlay.id) return;
+    const controller = new AbortController();
+    const match = files => files.find(f => f.sourceUrl === source)?.id;
     try {
-      await navigator.clipboard.writeText(aiPrompt);
-      setCopyStatus('Copied! Paste this into your selected AI service.');
-    } catch {
-      setCopyStatus('Select and copy the message below, then paste it into your AI service.');
+      const cached = match(JSON.parse(localStorage.getItem('cseb-pdf-catalog-v1'))?.files || []);
+      if (cached) { queueMicrotask(() => setResolved(cached)); return; }
+    } catch { /* Catalog storage is optional. */ }
+    fetch('/api/pdf-catalog', {signal:controller.signal}).then(r => r.json())
+      .then(data => setResolved(match(data.files))).catch(()=>{});
+    return () => controller.abort();
+  }, [overlay,source]);
+  useEffect(() => {
+    const root = wrapper.current;
+    if (!root) return;
+    const viewport = window.visualViewport;
+    function resize() {
+      root.style.setProperty('--visible-height', (viewport?.height || window.innerHeight) + 'px');
+      root.style.setProperty('--visible-top', (viewport?.offsetTop || 0) + 'px');
     }
-  };
+    resize();
+    viewport?.addEventListener('resize', resize);
+    viewport?.addEventListener('scroll', resize);
+    return () => {
+      viewport?.removeEventListener('resize', resize);
+      viewport?.removeEventListener('scroll', resize);
+    };
+  }, []);
+  const panel = useRef(null);
+  const toggle = useRef(null);
 
-  const getAiHref = (tool) => {
-    const url = new URL(tool.href);
-    if (tool.promptParam) url.searchParams.set(tool.promptParam, aiPrompt);
-    return url.href;
-  };
+  useEffect(() => {
+    if (!aiOpen) return;
+    const dialog = panel.current;
+    const mobile = window.matchMedia('(max-width: 800px), (max-height: 500px) and (pointer: coarse)');
+    function layout() {
+      dialog.close();
+      if (mobile.matches) dialog.showModal();
+      else {
+        dialog.show();
+
+      }
+    }
+    layout();
+    mobile.addEventListener('change', layout);
+    return () => {
+      mobile.removeEventListener('change', layout);
+      dialog.close();
+    };
+  }, [aiOpen]);
 
   const isVideo = unit.type === 'video' || unit.type === 'youtube' || !!unit.videoUrl;
   const isYouTube = unit.type === 'youtube';
@@ -164,132 +159,41 @@ Please read it so I can ask questions about it. If you cannot access the PDF lin
     );
   }
 
-  const aiMenu = (
-            <div className={styles.aiMenuWrap}>
-              <button
-                  type="button"
-                  className={styles.askAiButton}
-                  onClick={() => {
-                    if (!['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
-                      setSiteOrigin(window.location.origin);
-                    }
-                    setAiOpen((value) => !value);
-                  }}
-                  aria-expanded={aiOpen}
-                  aria-controls="pdf-ai-tools"
-              >
-                ✦ Ask AI
-              </button>
+  const enabled = !!id && !subject.locked && process.env.NEXT_PUBLIC_STUDY_PILOT === '1';
+  const title = [subject.code, unit.name, unit.topic].filter(Boolean).join(' · ');
+  function returnToPdf() {
+    setAiOpen(false);
+    toggle.current?.focus({ preventScroll: true });
+  }
 
-              {aiOpen ? (
-                  <div id="pdf-ai-tools" className={styles.aiPanel}>
-                    <div className={styles.aiPanelHeader}>
-                      <span className={styles.aiEyebrow}>YOUR STUDY COMPANION</span>
-                      <span className={styles.aiPanelTitle}>A little help with this PDF.</span>
-                      <span className={styles.aiPanelHint}>
-                    ChatGPT and Claude links include your PDF message. For other tools, paste the copied message or add the PDF link as a source.
-                  </span>
-                    </div>
-
-                    <details className={styles.aiMessageDetails}>
-                      <summary>Preview PDF message</summary>
-                    <textarea
-                      className={styles.aiPrompt}
-                      aria-label="PDF message to copy into your AI service"
-                      value={aiPrompt}
-                      readOnly
-                      onFocus={(event) => event.target.select()}
-                    />
-                    </details>
-                    <button type="button" className={styles.aiCopyButton} onClick={copyPrompt}>
-                      Copy PDF message
-                    </button>
-                    <p className={styles.aiStatus} role="status">{copyStatus || 'If the AI cannot open the link, upload the PDF there.'}</p>
-                    <div className={styles.aiToolList}>
-                      {AI_TOOLS.map((tool) => (
-                          <a
-                              key={tool.href}
-                              href={getAiHref(tool)}
-                              onClick={() => { void copyPrompt(); }}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className={styles.aiTool}
-                          >
-                            <span className={styles.aiToolHeading}><span className={styles.aiToolName}>{tool.name}</span><span className={styles.aiToolArrow} aria-hidden="true">↗</span></span>
-                            <span className={styles.aiToolDesc}>{tool.desc}</span>
-                          </a>
-                      ))}
-                    </div>
-                  </div>
-              ) : null}
-            </div>
-  );
-
-  // ===================== NORMAL PDF =====================
   return (
-      <div
-          className={styles.wrapper}
-          style={{ '--color': subject.color, '--bg': subject.bg }}
-      >
-        {/* Viewer Toolbar */}
-        <div className={styles.toolbar}>
-          <div className={styles.toolbarLeft}>
-            <span className={styles.toolbarDot} style={{ background: '#EF4444' }} />
-            <span className={styles.toolbarDot} style={{ background: '#F59E0B' }} />
-            <span className={styles.toolbarDot} style={{ background: '#10B981' }} />
-          </div>
-          <span className={styles.toolbarTitle}>
-          {subject.code} · {unit.name} · {unit.topic}
-        </span>
-          <div className={styles.toolbarRight} />
-        </div>
-
-        <div className={styles.viewerArea}>
-          <div className={styles.accessIntro}>
-            <h2>Read your study material</h2>
-            <p>Open the PDF directly, or download it once to read offline.</p>
-          </div>
-          <div className={`${styles.viewerActions} ${aiOpen ? styles.viewerActionsExpanded : ''}`}>
-            <a
-                href={openUrl}
-                data-recent-title={`${subject.code} · ${unit.name}${unit.topic ? ` · ${unit.topic}` : ''}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.openPdfButton}
-            >
-              ↗ Open PDF in new tab
-            </a>
-
-            {downloadUrl && (
-              <a
-                href={downloadUrl}
-                download={downloadUrl.startsWith('/') ? downloadFileName : undefined}
-                className={styles.openPdfButton}
-              >
-                ↓ Download PDF
-              </a>
-            )}
-            <button
-              type="button"
-              className={styles.askAiButton}
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(new URL(openUrl, window.location.origin).href);
-                  setLinkStatus('PDF link copied.');
-                } catch {
-                  setLinkStatus('Could not copy. Use Open PDF, then copy the address from your browser.');
-                }
-              }}
-            >
-              Copy PDF link
-            </button>
-
-            <SavePdfOffline catalogId={`${subject.id}/${unit.id}`} revision={String(unit.revision ?? unit.updatedAt ?? '')} key={openUrl} url={openUrl} title={`${subject.code} · ${unit.name}${unit.topic ? ` · ${unit.topic}` : ''}`} />
-            {aiMenu}
-          </div>
-          <p className={styles.accessHint}>Loading slowly? Download the PDF and open it in your phone’s PDF reader. Large files may take longer on mobile data.</p>
-          <p className={styles.accessStatus} role="status">{linkStatus}</p>
-        </div>
+    <section ref={wrapper} className={styles.wrapper} aria-label={title}>
+      <div className={styles.toolbar}>
+        {onBack ? <button onClick={onBack} aria-label="Back"><ArrowLeft size={19} /></button>
+          : <a aria-label="Back" href={'/subject/' + subject.id}><ArrowLeft size={19} /></a>}
+        <a className={styles.title} href={openUrl} title="Open original PDF in a new tab" target="_blank" rel="noopener noreferrer">{title}</a>
+        {!overlay?.saved && <SavePdfOffline compact catalogId={id} revision={String(unit.revision ?? unit.updatedAt ?? '')}
+          url={source} title={title} />}
+        {downloadUrl && <a href={downloadUrl} aria-label="Download PDF" title="Download PDF"
+          download={downloadUrl.startsWith('/') || overlay?.saved ? downloadFileName : undefined}>
+          <Download size={17} /><span>Download</span>
+        </a>}
+        {enabled && <button type="button" ref={toggle} className={styles.toggle}
+          aria-pressed={aiOpen} onClick={() => { setStarted(true); setAiOpen(!aiOpen); }}>
+          <Sparkles size={16} aria-hidden="true" /> AI Mode
+        </button>}
       </div>
+      <div className={aiOpen ? styles.split : styles.reader}>
+        <iframe className={styles.document} title={title} src={openUrl} />
+        {started && <dialog ref={panel} className={styles.panel} aria-label="Dhura AI Beta"
+          onCancel={event => { event.preventDefault(); returnToPdf(); }}>
+          <div className={styles.heading}>
+            <button type="button" onClick={returnToPdf}>← Return to PDF</button>
+            <strong><Sparkles size={17} aria-hidden="true" /> Dhura AI <small>BETA</small></strong>
+          </div>
+          <PdfChat key={source} id={id} source={source} saved={overlay?.saved ? openUrl.split('#')[0] : undefined} />
+        </dialog>}
+      </div>
+    </section>
   );
 }

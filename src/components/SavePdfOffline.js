@@ -38,7 +38,7 @@ export default function SavePdfOffline({ url, title, compact = false, buttonClas
     } finally { lock.current = false; setBusy(false); }
   }
   return <div className={`${styles.offlineActions} ${compact ? styles.compactOffline : ''}`}>
-    {saved ? <a className={buttonClassName || styles.askAiButton} href={savedPdfPath(url)} data-recent-title={title} target="_blank" rel="noopener noreferrer">{compact ? 'Saved · Open' : 'Open saved PDF ↗'}</a>
+    {saved ? <a className={buttonClassName || styles.askAiButton} href={savedPdfPath(url)} data-pdf-id={catalogId} data-recent-title={title} target="_blank" rel="noopener noreferrer">{compact ? 'Saved · Open' : 'Open saved PDF ↗'}</a>
       : <button type="button" className={buttonClassName || styles.askAiButton} disabled={busy} onClick={save}>{busy ? 'Saving PDF…' : compact ? 'Save offline' : 'Save for offline'}</button>}
     <p className={styles.accessStatus} role="status">{message}</p>
   </div>;

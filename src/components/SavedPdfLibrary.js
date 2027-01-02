@@ -176,7 +176,7 @@ export default function SavedPdfLibrary({ subjects = [], initialCatalog = [], in
         return <article className={styles.file} key={file.url}>
           <span className={styles.fileIcon} aria-hidden="true"><FileText size={25} strokeWidth={1.5} /><small>PDF</small></span>
           <div className={styles.fileDetails}>
-            <a className={styles.fileTitle} href={file.url} data-recent-title={file.title} target="_blank" rel="noopener noreferrer">{searching && !selected ? file.title : file.label || file.title}</a>
+            <a className={styles.fileTitle} href={file.url} data-pdf-id={file.catalogId} data-recent-title={file.title} target="_blank" rel="noopener noreferrer">{searching && !selected ? file.title : file.label || file.title}</a>
             <span className={styles.meta}>{formatSize(file.size || 0)} · Saved {new Date(file.savedAt).toLocaleDateString()}</span>
             {update.outdated && <span className={styles.updateBadge}>Updated notes available · You’re viewing an older saved copy</span>}
           </div>

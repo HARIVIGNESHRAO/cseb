@@ -151,6 +151,8 @@ export default async function SubjectPage({ params: routeParams }) {
                     ) : (
                         <a
                             href={withPdfAssetVersion(unit.openUrl ?? pdfUrl)}
+                            data-pdf-id={subject.id + '/' + unit.id}
+                            data-download={downloadUrl}
                             data-recent-title={`${subject.code} · ${unit.name}${unit.topic ? ` · ${unit.topic}` : ''}`}
                             target="_blank"
                             rel="noreferrer"

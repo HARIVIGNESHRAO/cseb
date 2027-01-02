@@ -1,12 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import PdfViewer from './PdfViewer';
 import { usePathname } from 'next/navigation';
 import { FolderDown } from 'lucide-react';
 import styles from './OfflineSupport.module.css';
 import { recordRecentMaterial, RECENT_MATERIALS_EVENT } from '@/lib/recentMaterials';
 
 export default function OfflineSupport() {
+  const [reader, setReader] = useState(null);
   const pathname = usePathname();
   const [offline, setOffline] = useState(false);
   useEffect(() => {
@@ -14,6 +17,17 @@ export default function OfflineSupport() {
       if (![0, 1].includes(event.button)) return;
       const anchor = event.target.closest?.('a[data-recent-title]');
       if (!anchor || anchor.hasAttribute('download')) return;
+      const url = new URL(anchor.href);
+      const saved = url.origin === location.origin && url.pathname.startsWith('/__offline_pdf__/');
+      if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
+          (saved || /\.pdf$/i.test(url.pathname) || anchor.dataset.pdfId) &&
+          (url.protocol === 'https:' || url.origin === location.origin)) {
+        const source = saved ? decodeURIComponent(url.pathname.slice('/__offline_pdf__/'.length))
+          : url.origin === location.origin ? url.pathname + url.search : url.origin + url.pathname + url.search;
+        event.preventDefault();
+        const title = anchor.dataset.recentTitle;
+        setReader({title, source, saved, href:url.href, id:anchor.dataset.pdfId, download:anchor.dataset.download, anchor});
+      }
       try {
         recordRecentMaterial(localStorage, { title: anchor.dataset.recentTitle, href: anchor.href }, location.origin);
         window.dispatchEvent(new Event(RECENT_MATERIALS_EVENT));
@@ -91,8 +105,13 @@ export default function OfflineSupport() {
     return () => { cancelled = true; };
   }, [pathname]);
 
-  return <div className={styles.bar}>
+  return <>
+    {reader && createPortal(<PdfViewer key={reader.href} pdfUrl={reader.href}
+      downloadUrl={reader.download || reader.href} downloadFileName={reader.title + '.pdf'}
+      subject={{code:'', id:''}} unit={{name:reader.title, id:''}} overlay={reader}
+      onBack={() => { setReader(null); reader.anchor.focus({preventScroll:true}); }} />, document.body)}
+    <div className={styles.bar}>
     <span className={styles.message} data-online={!offline} role="status">{offline ? 'You’re offline. Open your saved PDFs.' : 'Save PDFs to read without internet.'}</span>
     <a className={styles.libraryLink} href="/offline"><FolderDown size={17} aria-hidden="true" /> Saved PDFs</a>
-  </div>;
+  </div></>;
 }

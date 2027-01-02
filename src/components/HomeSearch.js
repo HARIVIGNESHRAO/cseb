@@ -154,7 +154,7 @@ export default function HomeSearch({ pdfCatalog = [] }) {
                 </Link>
               ))}
               {pdfResults.map((pdf) => (
-                <a key={JSON.stringify([pdf.id, pdf.sourceUrl])} href={pdf.href} className={styles.searchResult} target="_blank" rel="noopener noreferrer" data-recent-title={pdf.title}>
+                <a key={JSON.stringify([pdf.id, pdf.sourceUrl])} href={pdf.href} data-pdf-id={pdf.id} className={styles.searchResult} target="_blank" rel="noopener noreferrer" data-recent-title={pdf.title}>
                   <span className={styles.searchResultIcon}><FileText size={17} aria-hidden="true" /></span>
                   <span className={styles.searchResultText}>
                     <span className={styles.searchResultTitle}>{pdf.title}</span>

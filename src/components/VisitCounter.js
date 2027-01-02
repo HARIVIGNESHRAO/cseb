@@ -46,6 +46,7 @@ export default function VisitCounter() {
 
         const response = await fetch('/api/visits', {
           ...options,
+          signal: AbortSignal.timeout(15000),
           cache: 'no-store',
         });
         if (!response.ok) throw new Error('Unable to load visitor count.');

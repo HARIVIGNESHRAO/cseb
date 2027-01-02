@@ -17,3 +17,7 @@ yarn-error.log*
 .env
 .env.*
 !.env.example
+
+# Local-only study packs, runtime and extraction intermediates
+/public/study/
+*.pages

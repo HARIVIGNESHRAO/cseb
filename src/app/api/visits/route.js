@@ -1,99 +1,49 @@
-import { readFile, writeFile } from 'node:fs/promises';
-import { NextResponse } from 'next/server';
+import { fields, failure, Invalid, limit, script, boundedJSON } from '../guards.mjs';
 
-const localCounterPath = '/tmp/cseb-portal-visits.json';
+const localVisitors = new Set();
 
-// Local Fallback: Reads local JSON file data structure
-async function readLocalData() {
-  try {
-    const data = await readFile(localCounterPath, 'utf8');
-    const parsed = JSON.parse(data);
-    return {
-      count: Number.isFinite(parsed.count) ? parsed.count : 0,
-      visitors: Array.isArray(parsed.visitors) ? parsed.visitors : []
-    };
-  } catch {
-    return { count: 0, visitors: [] };
-  }
-}
-
-// Local Fallback: Writes local JSON data structure
-async function writeLocalData(data) {
-  await writeFile(localCounterPath, JSON.stringify(data), 'utf8');
-}
-
-// Core Request Handler
 async function requestCounter(visitorId) {
-  const scriptUrl = process.env.GOOGLE_SHEETS_VISITS_URL;
-
-  // FALLBACK ACTION: If Google Sheets URL is missing environment variable setup
-  if (!scriptUrl) {
-    const localData = await readLocalData();
-    
-    // Check if this visitorId has already been logged locally
-    const isUnique = !localData.visitors.includes(visitorId);
-
-    if (isUnique && visitorId) {
-      localData.visitors.push(visitorId);
-      localData.count += 1;
-      await writeLocalData(localData);
-    }
-
-    return localData.count;
+  if (visitorId) limit('visitor',visitorId,30);
+  limit('counter','instance',300,10000);
+  const config = process.env.GOOGLE_SHEETS_VISITS_URL;
+  if (!config && !process.env.VERCEL) {
+    if (visitorId && localVisitors.size < 4096) localVisitors.add(visitorId);
+    return localVisitors.size;
   }
-
-  // MAIN ROUTE: Sending parameters directly downstream to your Google App Script
+  const scriptUrl = script(config);
   const response = await fetch(scriptUrl, {
     method: 'POST', // Send via POST to transmit the payload safely
     body: new URLSearchParams({ 
       action: 'track_visit', 
       visitorId: visitorId || '' 
     }),
-    cache: 'no-store',
+    cache: 'no-store', signal: AbortSignal.timeout(8000),
   });
 
   if (!response.ok) {
     throw new Error('Visit counter request failed.');
   }
 
-  const data = await response.json();
+  const data = await boundedJSON(response,16384).catch(() => { throw new Invalid(502); });
+  if (!['string','number'].includes(typeof data?.count) || !/^\d+$/.test(String(data.count))) throw new Invalid(502);
   const count = Number(data.count);
 
-  if (!Number.isFinite(count)) {
+  if (!Number.isSafeInteger(count)) {
     throw new Error('Visit counter returned an invalid count.');
   }
 
   return count;
 }
 
-// GET Route (Kept for fallback UI fetches if necessary, treats as anonymous check)
-export async function GET() {
+
+async function handle(request) {
   try {
-    const count = await requestCounter('');
-    return NextResponse.json({ count });
-  } catch {
-    return NextResponse.json(
-      { error: 'Unable to load visit count.' },
-      { status: 500 }
-    );
-  }
+    const id = request ? (await fields(request,['visitorId'])).visitorId : '';
+    if (request && (typeof id !== 'string' || !/^[a-f0-9]{32}$/i.test(id))) throw new Invalid();
+    const count = await requestCounter(id);
+    return Response.json({count},{headers:{'Cache-Control':'no-store'}});
+  } catch (error) { return failure(error); }
 }
 
-// POST Route (Triggered directly by your new FingerprintJS UI component)
-export async function POST(request) {
-  try {
-    const { visitorId } = await request.json();
-    
-    if (!visitorId) {
-      return NextResponse.json({ error: 'Missing unique tracking identifier.' }, { status: 400 });
-    }
-
-    const count = await requestCounter(visitorId);
-    return NextResponse.json({ count });
-  } catch (error) {
-    return NextResponse.json(
-      { error: 'Unable to update visit count.' },
-      { status: 500 }
-    );
-  }
-}
+export async function GET() { return handle(); }
+export async function POST(request) { return handle(request); }
