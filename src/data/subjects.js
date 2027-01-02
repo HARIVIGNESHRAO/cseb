@@ -582,9 +582,9 @@ export const subjectsFourTwo = [
     bg: 'rgba(139,92,246,0.15)',
     icon: '📋',
     units: [
-      { id: 'unit1', name: 'Unit 1', pdfFile: 'SPPM_UNIT_1' },
-      { id: 'unit2', name: 'Unit 2', pdfFile: 'SPPM_UNIT_2' },
-      { id: 'unit3', name: 'Unit 3', pdfFile: 'SPPM_UNIT_3' },
+      { id: 'unit1', name: 'Unit 1', pdfFile: 'SPPM_UNIT_1', addedAt: '2026-12-27' },
+      { id: 'unit2', name: 'Unit 2', pdfFile: 'SPPM_UNIT_2', addedAt: '2026-12-27' },
+      { id: 'unit3', name: 'Unit 3', pdfFile: 'SPPM_UNIT_3', addedAt: '2026-12-27' },
       // { id: 'unit4', name: 'Unit 4', pdfFile: 'SPPM_UNIT_4' },
       // { id: 'unit5', name: 'Unit 5', pdfFile: 'SPPM_UNIT_5' },
       // { id: 'unitp', name: 'Previous Year Papers', pdfFile: 'q' },
@@ -600,8 +600,8 @@ export const subjectsFourTwo = [
     pdfDir: 'lp',
     color: '#F59E0B',
     bg: 'rgba(245,158,11,0.15)',
-    icon: '🐧',
     locked:true,
+    icon: '🐧',
     units: [
       { id: 'unit1', name: 'Unit 1', pdfFile: 'LP_UNIT_1' },
       // { id: 'unit2', name: 'Unit 2', pdfFile: 'LP_UNIT_2' },
